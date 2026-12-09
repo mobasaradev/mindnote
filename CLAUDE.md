@@ -1,0 +1,40 @@
+# MindNote
+
+Flutter note-taking app (Android/iOS). Feature-first Clean Architecture.
+Local-first: Drift/SQLite is the source of truth; Supabase provides auth and
+cloud backend. No note features exist yet; this is the foundation.
+
+## Stack
+Riverpod (hand-written providers, no riverpod_generator: it conflicts with
+drift_dev's analyzer range), GoRouter, Dio, Drift, Supabase, Freezed +
+json_serializable, flutter_secure_storage, Logger, flutter_test + Mocktail.
+
+## Commands
+```
+flutter pub get
+dart run build_runner build --delete-conflicting-outputs   # after changing Drift tables or Freezed/JSON models
+dart format lib test
+flutter analyze
+flutter test
+flutter run --dart-define-from-file=env/dev.json           # copy env/dev.example.json first
+```
+Generated files (`*.g.dart`, `*.freezed.dart`) are gitignored and never edited.
+
+## Layout
+- `lib/app/` app widget, router, config-error screen
+- `lib/core/` cross-feature infrastructure: config, error, result, logging, network, storage, database
+- `lib/design_system/` theme and shared widgets (use these before writing new ones)
+- `lib/features/<name>/{data,domain,presentation}/`
+- `test/` mirrors `lib/`; shared helpers in `test/helpers/`
+
+## Rules
+Read the relevant file in `.claude/rules/` before working in that area:
+- `architecture.md` layers, dependencies, features
+- `flutter-widgets.md` widget and theming conventions
+- `state-and-data.md` Riverpod, errors, Drift
+- `security.md` secrets, tokens, logging
+- `testing.md` test conventions
+- `git-and-ci.md` pre-commit checklist
+
+Before finishing any task: format, `flutter analyze` clean, tests pass. Do not
+claim verification you did not run. Do not modify unrelated files.
