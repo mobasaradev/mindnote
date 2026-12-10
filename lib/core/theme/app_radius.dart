@@ -6,5 +6,10 @@ abstract final class AppRadius {
   /// Default button and input radius.
   static const double md = 12;
   static const double card = 16;
+
+  /// Text field and OTP box radius (`--rounded-md`).
+  static const double field = 14;
+  static const double alert = 10;
+  static const double checkbox = 4;
   static const double pill = 9999;
 }

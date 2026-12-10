@@ -71,4 +71,21 @@ abstract final class AppColors {
     colors: [Color(0xFF7B6BFF), brand50, brand60],
     stops: [0, 0.45, 1],
   );
+
+  /// Focus ring of text fields (Brand/50 at 25%).
+  static const Color inputShadowActive = Color(0x406565FF);
+
+  /// Border of the outline button (Brand/30 at 45%).
+  static const Color outlineBorder = Color(0x739494FF);
+
+  /// Glow under the outline button (Brand/50 at 15%).
+  static const Color outlineShadow = Color(0x266565FF);
+
+  /// Tinted fill of the outline button (153.6deg, 12% / 8% / 12%).
+  static const LinearGradient outlineGradient = LinearGradient(
+    begin: Alignment(-0.27, -3.18),
+    end: Alignment(0.27, 3.18),
+    colors: [Color(0x1F7B6BFF), Color(0x146565FF), Color(0x1F4D4DCC)],
+    stops: [0, 0.5, 1],
+  );
 }

@@ -3,7 +3,8 @@
 Flutter note-taking app (Android/iOS). Feature-first Clean Architecture.
 Local-first: Drift/SQLite is the source of truth; Supabase provides auth and
 cloud backend. Built so far: theme/design system, splash and the 4-page welcome
-flow (completion stored in `app_meta`). Auth and note features come later.
+flow (completion stored in `app_meta`), and UI-only auth screens (buttons that
+would submit credentials are inert). Auth logic and note features come later.
 
 ## Stack
 Riverpod (hand-written providers, no riverpod_generator: it conflicts with
@@ -25,7 +26,7 @@ Generated files (`*.g.dart`, `*.freezed.dart`) are gitignored and never edited.
 - `lib/app/` app widget, router, config-error screen
 - `lib/core/` cross-feature infrastructure: config, error, result, logging, network, storage, database
 - `lib/core/theme/` Figma-derived tokens (colors, type, spacing, radii, shadows) and `AppTheme`; `lib/core/widgets/` shared widgets (use these before writing new ones); `lib/core/constants/` asset paths
-- `lib/features/<name>/{data,domain,presentation}/` (current: `splash`, `welcome`, `home` placeholder, `auth` data skeleton)
+- `lib/features/<name>/{data,domain,presentation}/`; presentation = screens + `controllers/` + `widgets/` (current: `splash`, `welcome`, `auth` UI-only screens plus a data skeleton, `home` placeholder)
 - `test/` mirrors `lib/`; shared helpers in `test/helpers/`
 
 ## Rules

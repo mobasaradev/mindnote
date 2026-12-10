@@ -12,12 +12,16 @@ class AppPrimaryButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.showArrow = true,
+    this.leadingAsset,
     super.key,
   });
 
   final String label;
-  final VoidCallback onPressed;
+
+  /// Null leaves the button inert (screens not wired up yet).
+  final VoidCallback? onPressed;
   final bool showArrow;
+  final String? leadingAsset;
 
   @override
   Widget build(BuildContext context) {
@@ -46,6 +50,10 @@ class AppPrimaryButton extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  if (leadingAsset != null) ...[
+                    SvgPicture.asset(leadingAsset!, width: 24, height: 24),
+                    const SizedBox(width: AppSpacing.s8),
+                  ],
                   Flexible(
                     child: Text(
                       label,

@@ -34,16 +34,17 @@ void main() {
     );
   });
 
-  test('returning user skips splash and welcome', () {
+  test('returning user skips splash and welcome and lands on login', () {
     expect(
       appRedirect(onboarding: done, location: AppRoutes.splash),
-      AppRoutes.home,
+      AppRoutes.login,
     );
     expect(
       appRedirect(onboarding: done, location: AppRoutes.welcome),
-      AppRoutes.home,
+      AppRoutes.login,
     );
-    expect(appRedirect(onboarding: done, location: AppRoutes.home), isNull);
+    expect(appRedirect(onboarding: done, location: AppRoutes.login), isNull);
+    expect(appRedirect(onboarding: done, location: AppRoutes.signUp), isNull);
   });
 
   test('a storage error is treated as not completed', () {

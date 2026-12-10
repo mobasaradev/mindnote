@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mindnote/core/widgets/app_backdrop.dart';
-import 'package:mindnote/features/welcome/presentation/onboarding_controller.dart';
+import 'package:mindnote/features/welcome/presentation/controllers/onboarding_controller.dart';
 import 'package:mindnote/features/welcome/presentation/welcome_step.dart';
 import 'package:mindnote/features/welcome/presentation/widgets/welcome_bottom_panel.dart';
 import 'package:mindnote/features/welcome/presentation/widgets/welcome_illustration.dart';

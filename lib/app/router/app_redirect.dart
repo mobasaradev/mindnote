@@ -4,6 +4,9 @@ import 'package:mindnote/app/router/app_routes.dart';
 /// Pure redirect rule so it can be unit tested without a router.
 /// [onboarding] is whether the welcome flow has been completed.
 /// Returns the path to redirect to, or null to stay on [location].
+///
+/// Once welcome is done the user lands on login. When auth is functional this
+/// is where signed-in users will be sent to home instead.
 String? appRedirect({
   required AsyncValue<bool> onboarding,
   required String location,
@@ -16,7 +19,7 @@ String? appRedirect({
   if (completed) {
     final onEntryPage =
         location == AppRoutes.splash || location == AppRoutes.welcome;
-    return onEntryPage ? AppRoutes.home : null;
+    return onEntryPage ? AppRoutes.login : null;
   }
   return location == AppRoutes.welcome ? null : AppRoutes.welcome;
 }

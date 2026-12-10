@@ -15,4 +15,27 @@ abstract final class AppShadows {
       blurRadius: 20,
     ),
   ];
+
+  /// Resting text field shadow (0 1 3, black 5%).
+  static const List<BoxShadow> input = [
+    BoxShadow(color: Color(0x0D000000), offset: Offset(0, 1), blurRadius: 3),
+  ];
+
+  /// Focused text field ring (0 1 8, brand 25%).
+  static const List<BoxShadow> inputActive = [
+    BoxShadow(
+      color: AppColors.inputShadowActive,
+      offset: Offset(0, 1),
+      blurRadius: 8,
+    ),
+  ];
+
+  /// Glow under the outline button (0 2 12, brand 15%).
+  static const List<BoxShadow> outlineButton = [
+    BoxShadow(
+      color: AppColors.outlineShadow,
+      offset: Offset(0, 2),
+      blurRadius: 12,
+    ),
+  ];
 }

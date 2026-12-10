@@ -13,6 +13,18 @@ abstract final class AppAssets {
   static const taskList = '$_icons/task_list.svg';
   static const mail = '$_icons/mail.svg';
   static const note = '$_icons/note.svg';
+  static const arrowLeft = '$_icons/arrow_left.svg';
+  static const mailField = '$_icons/mail_field.svg';
+  static const lock = '$_icons/lock.svg';
+  static const eye = '$_icons/eye.svg';
+  static const loginCircle = '$_icons/login_circle.svg';
+  static const resetPassword = '$_icons/reset_password.svg';
+  static const tick = '$_icons/tick.svg';
+  static const tickSquare = '$_icons/tick_square.svg';
+  static const closeSmall = '$_icons/close_small.svg';
+  static const google = '$_icons/google.svg';
+  static const apple = '$_icons/apple.svg';
+  static const authLoading = '$_icons/auth_loading.svg';
 
   // Images (PNG)
   static const splashBackground = '$_images/splash_background.png';

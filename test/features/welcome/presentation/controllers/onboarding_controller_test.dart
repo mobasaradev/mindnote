@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mindnote/core/error/failure.dart';
 import 'package:mindnote/core/result/result.dart';
 import 'package:mindnote/features/welcome/data/onboarding_repository.dart';
-import 'package:mindnote/features/welcome/presentation/onboarding_controller.dart';
+import 'package:mindnote/features/welcome/presentation/controllers/onboarding_controller.dart';
 import 'package:mocktail/mocktail.dart';
 
 class _MockRepository extends Mock implements OnboardingRepository {}

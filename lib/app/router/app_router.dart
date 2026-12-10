@@ -3,9 +3,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mindnote/app/router/app_redirect.dart';
 import 'package:mindnote/app/router/app_routes.dart';
+import 'package:mindnote/features/auth/presentation/auth_loading_screen.dart';
+import 'package:mindnote/features/auth/presentation/forgot_password_screen.dart';
+import 'package:mindnote/features/auth/presentation/login_email_screen.dart';
+import 'package:mindnote/features/auth/presentation/login_screen.dart';
+import 'package:mindnote/features/auth/presentation/new_password_screen.dart';
+import 'package:mindnote/features/auth/presentation/sign_up_screen.dart';
+import 'package:mindnote/features/auth/presentation/verify_code_screen.dart';
 import 'package:mindnote/features/home/presentation/home_screen.dart';
 import 'package:mindnote/features/splash/presentation/splash_screen.dart';
-import 'package:mindnote/features/welcome/presentation/onboarding_controller.dart';
+import 'package:mindnote/features/welcome/presentation/controllers/onboarding_controller.dart';
 import 'package:mindnote/features/welcome/presentation/welcome_screen.dart';
 
 final goRouterProvider = Provider<GoRouter>((ref) {
@@ -28,6 +35,34 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.welcome,
         builder: (context, state) => const WelcomeScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.login,
+        builder: (context, state) => const LoginScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.loginEmail,
+        builder: (context, state) => const LoginEmailScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.signUp,
+        builder: (context, state) => const SignUpScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.authLoading,
+        builder: (context, state) => const AuthLoadingScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.forgotPassword,
+        builder: (context, state) => const ForgotPasswordScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.verifyCode,
+        builder: (context, state) => const VerifyCodeScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.newPassword,
+        builder: (context, state) => const NewPasswordScreen(),
       ),
       GoRoute(
         path: AppRoutes.home,
