@@ -3,14 +3,19 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mindnote/core/theme/app_colors.dart';
 import 'package:mindnote/core/theme/app_spacing.dart';
+import 'package:mindnote/core/theme/app_text_styles.dart';
 import 'package:mindnote/core/widgets/app_field_frame.dart';
 
 /// Labeled text field from the kit: label, leading icon, optional trailing
 /// icon. Masked text uses the kit's smaller dot style.
 class AppTextField extends StatefulWidget {
   const AppTextField({
-    required this.label,
     required this.hint,
+    this.label,
+    this.controller,
+    this.autofocus = false,
+    this.readOnly = false,
+    this.onTap,
     this.leadingAsset,
     this.trailingAsset,
     this.obscureText = false,
@@ -21,8 +26,15 @@ class AppTextField extends StatefulWidget {
     super.key,
   });
 
-  final String label;
+  /// Shown above the field; omit for label-less fields such as search.
+  final String? label;
   final String hint;
+  final TextEditingController? controller;
+  final bool autofocus;
+
+  /// A read-only field behaves like a button that shows its hint (see [onTap]).
+  final bool readOnly;
+  final VoidCallback? onTap;
   final String? leadingAsset;
   final String? trailingAsset;
   final bool obscureText;
@@ -42,17 +54,22 @@ class _AppTextFieldState extends State<AppTextField> {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final inputStyle = widget.obscureText
-        // Masked dots are 11px in the kit (Body 2xs).
-        ? textTheme.bodyLarge!.copyWith(fontSize: 11, height: 16 / 11)
+        // Masked dots use the kit's Body 2xs size.
+        ? AppTextStyles.body2xs.copyWith(
+            fontSize: 11,
+            color: textTheme.bodyLarge!.color,
+          )
         : textTheme.bodyLarge!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          widget.label,
-          style: textTheme.labelLarge!.copyWith(fontWeight: FontWeight.w500),
-        ),
-        const SizedBox(height: AppSpacing.s8),
+        if (widget.label != null) ...[
+          Text(
+            widget.label!,
+            style: textTheme.labelLarge!.copyWith(fontWeight: FontWeight.w500),
+          ),
+          const SizedBox(height: AppSpacing.s8),
+        ],
         Focus(
           onFocusChange: (focused) => setState(() => _focused = focused),
           child: AppFieldFrame(
@@ -65,6 +82,10 @@ class _AppTextFieldState extends State<AppTextField> {
                 ],
                 Expanded(
                   child: TextField(
+                    controller: widget.controller,
+                    autofocus: widget.autofocus,
+                    readOnly: widget.readOnly,
+                    onTap: widget.onTap,
                     obscureText: widget.obscureText,
                     obscuringCharacter: '●',
                     keyboardType: widget.keyboardType,

@@ -38,4 +38,23 @@ abstract final class AppShadows {
       blurRadius: 12,
     ),
   ];
+
+  /// Subtle shadow for list and grid cards (0 1 2, black 5%).
+  static const List<BoxShadow> cardSubtle = [
+    BoxShadow(color: Color(0x0D000000), offset: Offset(0, 1), blurRadius: 2),
+  ];
+
+  /// Shadow cast upward by the bottom bar (0 -2 2, black 5%).
+  static const List<BoxShadow> bottomBar = [
+    BoxShadow(color: Color(0x0D000000), offset: Offset(0, -2), blurRadius: 2),
+  ];
+
+  /// Glow under the assistant button (0 4 6.5, brand 70%).
+  static const List<BoxShadow> assistant = [
+    BoxShadow(
+      color: AppColors.assistantShadow,
+      offset: Offset(0, 4),
+      blurRadius: 6.5,
+    ),
+  ];
 }

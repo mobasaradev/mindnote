@@ -55,3 +55,5 @@ env/*.json
 # Generated code (run build_runner; CI regenerates)
 *.g.dart
 *.freezed.dart
+# Widget Preview related
+.widget_preview/

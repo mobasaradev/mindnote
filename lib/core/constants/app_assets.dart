@@ -25,6 +25,26 @@ abstract final class AppAssets {
   static const google = '$_icons/google.svg';
   static const apple = '$_icons/apple.svg';
   static const authLoading = '$_icons/auth_loading.svg';
+  static const circleChecked = '$_icons/circle_checked.svg';
+  static const taskSource = '$_icons/task_source.svg';
+  static const sparklesSolid = '$_icons/sparkles_solid.svg';
+  static const settings = '$_icons/settings.svg';
+  static const audioWave = '$_icons/audio_wave.svg';
+  static const notePages = '$_icons/note_pages.svg';
+  static const categoryWork = '$_icons/category_work.svg';
+  static const categoryUniversity = '$_icons/category_university.svg';
+  static const categoryIdeas = '$_icons/category_ideas.svg';
+  static const categoryPersonal = '$_icons/category_personal.svg';
+  static const tabHome = '$_icons/tab_home.svg';
+  static const tabMeetings = '$_icons/tab_meetings.svg';
+  static const tabNotes = '$_icons/tab_notes.svg';
+  static const tabSettings = '$_icons/tab_settings.svg';
+  static const assistant = '$_icons/assistant.svg';
+  static const filter = '$_icons/filter.svg';
+  static const clock = '$_icons/clock.svg';
+  static const cancel = '$_icons/cancel.svg';
+  static const checkboxChecked = '$_icons/checkbox_checked.svg';
+  static const radioSelected = '$_icons/radio_selected.svg';
 
   // Images (PNG)
   static const splashBackground = '$_images/splash_background.png';

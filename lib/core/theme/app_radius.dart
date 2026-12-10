@@ -11,5 +11,8 @@ abstract final class AppRadius {
   static const double field = 14;
   static const double alert = 10;
   static const double checkbox = 4;
+
+  /// Top corners of bottom sheets.
+  static const double sheet = 32;
   static const double pill = 9999;
 }

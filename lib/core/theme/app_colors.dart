@@ -88,4 +88,18 @@ abstract final class AppColors {
     colors: [Color(0x1F7B6BFF), Color(0x146565FF), Color(0x1F4D4DCC)],
     stops: [0, 0.5, 1],
   );
+
+  /// Dimmed backdrop behind bottom sheets (black at 70%).
+  static const Color scrim = Color(0xB3000000);
+
+  /// Glow under the assistant button (Brand/50 at 70%).
+  static const Color assistantShadow = Color(0xB36565FF);
+
+  /// Assistant button gradient (108.6deg across a square).
+  static const LinearGradient assistantGradient = LinearGradient(
+    begin: Alignment(-1.2, -0.4),
+    end: Alignment(1.2, 0.4),
+    colors: [Color(0xFF7B6BFF), brand50, brand60],
+    stops: [0, 0.45, 1],
+  );
 }

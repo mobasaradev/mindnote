@@ -34,6 +34,10 @@ abstract final class AppTextStyles {
     leadingDistribution: TextLeadingDistribution.even,
   );
 
+  /// Body 2xs (11/16, -0.5%), used for tags, badges and masked dots. It has
+  /// no Material slot; change the weight with `copyWith(fontWeight:)`.
+  static TextStyle get body2xs => _style(11, 16, -0.5, FontWeight.w400);
+
   static TextTheme get textTheme => TextTheme(
     displayLarge: _style(72, 80, -2, FontWeight.w700),
     displayMedium: _style(60, 68, -1.8, FontWeight.w700),

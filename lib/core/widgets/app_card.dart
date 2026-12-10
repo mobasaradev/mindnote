@@ -10,12 +10,14 @@ class AppCard extends StatelessWidget {
     required this.child,
     this.borderColor = AppColors.cardBorderBrand,
     this.padding = const EdgeInsets.all(AppSpacing.cardPadding),
+    this.shadows = AppShadows.card,
     super.key,
   });
 
   final Widget child;
   final Color borderColor;
   final EdgeInsetsGeometry padding;
+  final List<BoxShadow> shadows;
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
@@ -23,7 +25,7 @@ class AppCard extends StatelessWidget {
       color: AppColors.white,
       borderRadius: BorderRadius.circular(AppRadius.card),
       border: Border.all(color: borderColor),
-      boxShadow: AppShadows.card,
+      boxShadow: shadows,
     ),
     child: Padding(padding: padding, child: child),
   );
