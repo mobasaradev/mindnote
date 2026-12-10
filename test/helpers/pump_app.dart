@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mindnote/design_system/theme/app_theme.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mindnote/core/theme/app_theme.dart';
 
 extension PumpApp on WidgetTester {
   /// Pumps [child] inside a ProviderScope and themed MaterialApp.

@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:mindnote/design_system/theme/app_theme.dart';
-import 'package:mindnote/design_system/widgets/app_error_view.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mindnote/core/theme/app_theme.dart';
+import 'package:mindnote/core/widgets/app_error_view.dart';
 
 /// Shown instead of the app when required build configuration is missing.
 /// Lists setting names only, never values.
@@ -12,7 +12,6 @@ class ConfigErrorApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     theme: AppTheme.light,
-    darkTheme: AppTheme.dark,
     home: Scaffold(
       body: SafeArea(
         child: AppErrorView(

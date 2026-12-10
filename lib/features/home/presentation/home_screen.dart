@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:mindnote/design_system/widgets/app_empty_view.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mindnote/core/widgets/app_empty_view.dart';
 
 /// Placeholder until the notes feature is built.
 class HomeScreen extends StatelessWidget {

@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mindnote/core/error/failure.dart';
-import 'package:mindnote/design_system/widgets/async_value_view.dart';
+import 'package:mindnote/core/widgets/async_value_view.dart';
 
 import '../helpers/pump_app.dart';
 

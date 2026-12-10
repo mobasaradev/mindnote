@@ -33,8 +33,9 @@ migrate_working_dir/
 /build/
 /coverage/
 .claude
-.CLAUDE.md
-.env
+/env/
+env
+CLAUDE.md
 
 # Symbolication related
 app.*.symbols
