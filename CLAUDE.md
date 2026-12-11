@@ -6,7 +6,8 @@ cloud backend. Built so far: theme/design system; splash and the 4-page welcome 
 (completion stored in `app_meta`); UI-only auth screens (Sign In and Sign Up just
 open Home, marked `TODO(auth)`; Google/Apple/Change Password are inert); Home and
 Search on sample data (repositories behind interfaces, to be swapped for
-Drift-backed ones). Auth logic and real note storage come later.
+Drift-backed ones); and the UI-only recording session (the Meetings tab opens
+it; nothing is recorded). Auth logic, recording and real note storage come later.
 
 ## Stack
 Riverpod (hand-written providers, no riverpod_generator: it conflicts with
@@ -28,7 +29,7 @@ Generated files (`*.g.dart`, `*.freezed.dart`) are gitignored and never edited.
 - `lib/app/` app widget, router, config-error screen
 - `lib/core/` cross-feature infrastructure: config, error, result, logging, network, storage, database
 - `lib/core/theme/` Figma-derived tokens (colors, type, spacing, radii, shadows) and `AppTheme`; `lib/core/widgets/` shared widgets (use these before writing new ones); `lib/core/constants/` asset paths
-- `lib/features/<name>/{data,domain,presentation}/`; presentation = screens + `controllers/` + `widgets/` (current: `splash`, `welcome`, `auth` UI-only screens plus a data skeleton, `home`, `search`, and `notes` = shared domain types only)
+- `lib/features/<name>/{data,domain,presentation}/`; presentation = screens + `controllers/` + `widgets/` (current: `splash`, `welcome`, `auth` UI-only screens plus a data skeleton, `home`, `search`, `session`, and `notes` = shared domain types only)
 - `test/` mirrors `lib/`; shared helpers in `test/helpers/`
 
 ## Rules

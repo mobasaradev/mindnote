@@ -4,6 +4,8 @@ import 'package:mindnote/core/constants/app_assets.dart';
 import 'package:mindnote/core/theme/app_colors.dart';
 import 'package:mindnote/core/widgets/app_bottom_bar.dart';
 import 'package:mindnote/core/widgets/app_circle_checkbox.dart';
+import 'package:mindnote/core/widgets/app_primary_button.dart';
+import 'package:mindnote/core/widgets/app_progress_bar.dart';
 import 'package:mindnote/core/widgets/app_tag.dart';
 import 'package:mindnote/core/widgets/assistant_fab.dart';
 import 'package:mindnote/core/widgets/section_heading.dart';
@@ -14,7 +16,7 @@ const _items = [
   AppBottomBarItem(label: 'Home', iconAsset: AppAssets.tabHome),
   AppBottomBarItem(label: 'Meetings', iconAsset: AppAssets.tabMeetings),
   AppBottomBarItem(label: 'Notes', iconAsset: AppAssets.tabNotes),
-  AppBottomBarItem(label: 'Settings', iconAsset: AppAssets.tabSettings),
+  AppBottomBarItem(label: 'Tasks', iconAsset: AppAssets.taskList),
 ];
 
 void main() {
@@ -171,6 +173,56 @@ void main() {
 
       await tester.tap(find.bySemanticsLabel('AI assistant'));
       expect(tester.takeException(), isNull);
+    });
+  });
+
+  group('AppProgressBar', () {
+    testWidgets('fills the given fraction of the track', (tester) async {
+      await tester.pumpApp(
+        const SizedBox(width: 200, child: AppProgressBar(value: 0.5)),
+      );
+
+      final fill = tester.widget<FractionallySizedBox>(
+        find.byType(FractionallySizedBox),
+      );
+      expect(fill.widthFactor, 0.5);
+      expect(
+        tester.getSize(find.byType(FractionallySizedBox)).width,
+        closeTo(100, 0.01),
+      );
+      expect(tester.getSemantics(find.byType(AppProgressBar)).value, '50%');
+    });
+
+    testWidgets('rejects values outside 0 to 1', (tester) async {
+      expect(() => AppProgressBar(value: 1.5), throwsAssertionError);
+      expect(() => AppProgressBar(value: -0.1), throwsAssertionError);
+    });
+  });
+
+  group('AppPrimaryButton compact', () {
+    testWidgets('is shorter than the regular size', (tester) async {
+      await tester.pumpApp(
+        const Column(
+          children: [
+            AppPrimaryButton(label: 'Large', onPressed: null, showArrow: false),
+            AppPrimaryButton(
+              label: 'Small',
+              onPressed: null,
+              showArrow: false,
+              compact: true,
+            ),
+          ],
+        ),
+      );
+
+      final large = tester
+          .getSize(find.widgetWithText(InkWell, 'Large'))
+          .height;
+      final small = tester
+          .getSize(find.widgetWithText(InkWell, 'Small'))
+          .height;
+      expect(small, lessThan(large));
+      expect(small, closeTo(42, 0.5));
     });
   });
 }

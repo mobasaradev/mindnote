@@ -105,4 +105,29 @@ abstract final class AppColors {
     colors: [Color(0xFF7B6BFF), brand50, brand60],
     stops: [0, 0.45, 1],
   );
+
+  /// Destructive gradient from the kit (#FF6B6B, #FF4040 45%, #D93232), for
+  /// round buttons (about 105.8deg across a square).
+  static const LinearGradient destructiveGradient = LinearGradient(
+    begin: Alignment(-1.19, -0.34),
+    end: Alignment(1.19, 0.34),
+    colors: [Color(0xFFFF6B6B), destructiveStrong, Color(0xFFD93232)],
+    stops: [0, 0.45, 1],
+  );
+
+  /// Mid stop of the destructive gradient, used for destructive text actions.
+  static const Color destructiveStrong = Color(0xFFFF4040);
+
+  /// Glow under destructive round buttons (about 30% red).
+  static const Color destructiveShadow = Color(0x4DE73737);
+
+  /// Recording orb: rings and glow use Additional/3 (#135BEC).
+  static const Color recordingRing = Color(0x1A135BEC);
+  static const Color recordingRingInner = Color(0x33135BEC);
+  static const Color recordingGlow = Color(0x4D135BEC);
+  static const LinearGradient recordingCore = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0xFF3068EA), Color(0xFF2852B8)],
+  );
 }

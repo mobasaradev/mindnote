@@ -13,6 +13,7 @@ class AppPrimaryButton extends StatelessWidget {
     required this.onPressed,
     this.showArrow = true,
     this.leadingAsset,
+    this.compact = false,
     super.key,
   });
 
@@ -23,13 +24,16 @@ class AppPrimaryButton extends StatelessWidget {
   final bool showArrow;
   final String? leadingAsset;
 
+  /// The kit's small size: smaller radius, padding and text.
+  final bool compact;
+
   @override
   Widget build(BuildContext context) {
-    final textStyle = Theme.of(context).textTheme.titleMedium!.copyWith(
-      color: AppColors.white,
-      fontWeight: FontWeight.w600,
-    );
-    final radius = BorderRadius.circular(AppRadius.md);
+    final textTheme = Theme.of(context).textTheme;
+    final textStyle = (compact ? textTheme.labelLarge! : textTheme.titleMedium!)
+        .copyWith(color: AppColors.white, fontWeight: FontWeight.w600);
+    final radius = BorderRadius.circular(compact ? AppRadius.sm : AppRadius.md);
+    final iconSize = compact ? 18.0 : 24.0;
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: radius,
@@ -46,12 +50,19 @@ class AppPrimaryButton extends StatelessWidget {
             onTap: onPressed,
             borderRadius: radius,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 15),
+              padding: EdgeInsets.symmetric(
+                horizontal: 22,
+                vertical: compact ? 10 : 15,
+              ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   if (leadingAsset != null) ...[
-                    SvgPicture.asset(leadingAsset!, width: 24, height: 24),
+                    SvgPicture.asset(
+                      leadingAsset!,
+                      width: iconSize,
+                      height: iconSize,
+                    ),
                     const SizedBox(width: AppSpacing.s8),
                   ],
                   Flexible(
@@ -66,8 +77,8 @@ class AppPrimaryButton extends StatelessWidget {
                     const SizedBox(width: AppSpacing.s8),
                     SvgPicture.asset(
                       AppAssets.arrowRight,
-                      width: 24,
-                      height: 24,
+                      width: iconSize,
+                      height: iconSize,
                     ),
                   ],
                 ],

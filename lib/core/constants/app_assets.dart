@@ -38,13 +38,16 @@ abstract final class AppAssets {
   static const tabHome = '$_icons/tab_home.svg';
   static const tabMeetings = '$_icons/tab_meetings.svg';
   static const tabNotes = '$_icons/tab_notes.svg';
-  static const tabSettings = '$_icons/tab_settings.svg';
   static const assistant = '$_icons/assistant.svg';
   static const filter = '$_icons/filter.svg';
   static const clock = '$_icons/clock.svg';
   static const cancel = '$_icons/cancel.svg';
   static const checkboxChecked = '$_icons/checkbox_checked.svg';
   static const radioSelected = '$_icons/radio_selected.svg';
+  static const sessionWave = '$_icons/session_wave.svg';
+  static const pause = '$_icons/pause.svg';
+  static const processingSparkles = '$_icons/processing_sparkles.svg';
+  static const refresh = '$_icons/refresh.svg';
 
   // Images (PNG)
   static const splashBackground = '$_images/splash_background.png';

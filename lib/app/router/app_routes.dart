@@ -3,6 +3,8 @@ abstract final class AppRoutes {
   static const welcome = '/welcome';
   static const home = '/home';
   static const search = '/search';
+  static const sessionLive = '/session';
+  static const sessionProcessing = '/session/processing';
 
   // Auth (UI only for now)
   static const login = '/login';

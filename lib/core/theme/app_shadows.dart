@@ -57,4 +57,32 @@ abstract final class AppShadows {
       blurRadius: 6.5,
     ),
   ];
+
+  /// Glow under the red pause button (0 4 6.5, red 30%).
+  static const List<BoxShadow> destructiveButton = [
+    BoxShadow(
+      color: AppColors.destructiveShadow,
+      offset: Offset(0, 4),
+      blurRadius: 6.5,
+    ),
+  ];
+
+  /// Glow under the recording orb (0 10 7.5 and 0 4 3, blue 30%).
+  static const List<BoxShadow> recordingOrb = [
+    BoxShadow(
+      color: AppColors.recordingGlow,
+      offset: Offset(0, 10),
+      blurRadius: 7.5,
+    ),
+    BoxShadow(
+      color: AppColors.recordingGlow,
+      offset: Offset(0, 4),
+      blurRadius: 3,
+    ),
+  ];
+
+  /// Shadow of dialogs (0 5 14, black 50%).
+  static const List<BoxShadow> dialog = [
+    BoxShadow(color: Color(0x80000000), offset: Offset(0, 5), blurRadius: 14),
+  ];
 }

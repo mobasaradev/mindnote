@@ -39,7 +39,7 @@ void main() {
     expect(find.text('Search notes, transcripts, tags...'), findsOneWidget);
     expect(find.text('Recent Notes'), findsOneWidget);
     expect(find.text('Q3 Marketing Strategy'), findsOneWidget);
-    expect(find.text('Tasks'), findsOneWidget);
+    expect(find.text('Tasks'), findsNWidgets(2)); // section heading + tab
     expect(find.text('URGENT'), findsOneWidget);
     expect(find.text('MEDIUM'), findsOneWidget);
     expect(find.text('DONE'), findsOneWidget);
@@ -57,7 +57,7 @@ void main() {
     await _pump(tester, const SampleHomeRepository());
     await tester.pumpAndSettle();
 
-    for (final label in ['Home', 'Meetings', 'Notes', 'Settings']) {
+    for (final label in ['Home', 'Meetings', 'Notes', 'Tasks']) {
       expect(find.bySemanticsLabel(label), findsWidgets);
     }
     expect(find.bySemanticsLabel('AI assistant'), findsOneWidget);
