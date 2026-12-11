@@ -73,11 +73,13 @@ class _LoginEmailScreenState extends State<LoginEmailScreen> {
           ),
         ],
       ),
-      const AppPrimaryButton(
+      AppPrimaryButton(
         label: 'Sign In',
         leadingAsset: AppAssets.loginCircle,
         showArrow: false,
-        onPressed: null,
+        // TODO(auth): replace with a real sign-in. Stand-in so the app can be
+        // walked through while auth is UI-only.
+        onPressed: () => context.go(AppRoutes.home),
       ),
       AuthFooter(
         prompt: 'Don’t have an account?',

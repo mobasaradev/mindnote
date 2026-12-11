@@ -2,6 +2,7 @@ abstract final class AppRoutes {
   static const splash = '/splash';
   static const welcome = '/welcome';
   static const home = '/home';
+  static const search = '/search';
 
   // Auth (UI only for now)
   static const login = '/login';

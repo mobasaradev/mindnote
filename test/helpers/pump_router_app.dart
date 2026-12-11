@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mindnote/app/app.dart';
 import 'package:mindnote/core/result/result.dart';
+import 'package:mindnote/features/auth/presentation/controllers/auth_loading_controller.dart';
 import 'package:mindnote/features/welcome/data/onboarding_repository.dart';
 import 'package:mindnote/features/welcome/presentation/controllers/onboarding_controller.dart';
 import 'package:mocktail/mocktail.dart';
@@ -15,6 +16,7 @@ Future<MockOnboardingRepository> pumpRouterApp(
   WidgetTester tester, {
   required bool completed,
   Duration splash = Duration.zero,
+  Duration authLoading = const Duration(seconds: 1),
 }) async {
   // 393x852 logical pixels.
   tester.view.physicalSize = const Size(1179, 2556);
@@ -32,6 +34,7 @@ Future<MockOnboardingRepository> pumpRouterApp(
       overrides: [
         onboardingRepositoryProvider.overrideWithValue(repository),
         splashMinDurationProvider.overrideWithValue(splash),
+        authLoadingDurationProvider.overrideWithValue(authLoading),
       ],
       child: const MindNoteApp(),
     ),

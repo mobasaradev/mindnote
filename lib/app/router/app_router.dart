@@ -11,6 +11,7 @@ import 'package:mindnote/features/auth/presentation/new_password_screen.dart';
 import 'package:mindnote/features/auth/presentation/sign_up_screen.dart';
 import 'package:mindnote/features/auth/presentation/verify_code_screen.dart';
 import 'package:mindnote/features/home/presentation/home_screen.dart';
+import 'package:mindnote/features/search/presentation/search_screen.dart';
 import 'package:mindnote/features/splash/presentation/splash_screen.dart';
 import 'package:mindnote/features/welcome/presentation/controllers/onboarding_controller.dart';
 import 'package:mindnote/features/welcome/presentation/welcome_screen.dart';
@@ -67,6 +68,10 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.home,
         builder: (context, state) => const HomeScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.search,
+        builder: (context, state) => const SearchScreen(),
       ),
     ],
   );

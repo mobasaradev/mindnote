@@ -95,12 +95,15 @@ void main() {
       );
     });
 
-    testWidgets('Sign In is inert until auth is built', (tester) async {
+    testWidgets('Sign In opens home (stand-in until auth is built)', (
+      tester,
+    ) async {
       await openEmail(tester);
 
       await _tapText(tester, 'Sign In');
 
-      expect(find.text('Login with email'), findsOneWidget);
+      expect(find.text('Good Morning, Brian'), findsOneWidget);
+      expect(find.text('Login with email'), findsNothing);
     });
 
     testWidgets('back arrow returns to login', (tester) async {
@@ -223,13 +226,18 @@ void main() {
       expect(find.text('Login with email'), findsOneWidget);
     });
 
-    testWidgets('Sign Up moves on to the setting-up screen', (tester) async {
+    testWidgets('Sign Up shows the setting-up screen, then opens home', (
+      tester,
+    ) async {
       await openSignUp(tester);
 
       await tester.tap(find.widgetWithText(InkWell, 'Sign Up').first);
       await tester.pumpAndSettle();
-
       expect(find.text('Setting up your account...'), findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+      expect(find.text('Good Morning, Brian'), findsOneWidget);
     });
   });
 }

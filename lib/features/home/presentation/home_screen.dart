@@ -1,13 +1,38 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mindnote/core/widgets/app_empty_view.dart';
+import 'package:mindnote/core/constants/app_assets.dart';
+import 'package:mindnote/core/widgets/app_bottom_bar.dart';
+import 'package:mindnote/core/widgets/assistant_fab.dart';
+import 'package:mindnote/core/widgets/async_value_view.dart';
+import 'package:mindnote/features/home/presentation/controllers/home_controller.dart';
+import 'package:mindnote/features/home/presentation/widgets/home_content_view.dart';
 
-/// Placeholder until the notes feature is built.
-class HomeScreen extends StatelessWidget {
+/// Home: greeting, search entry, recent notes, tasks and categories. The other
+/// tabs and the assistant are not built yet, so they are inert.
+class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
+  static const _tabs = [
+    AppBottomBarItem(label: 'Home', iconAsset: AppAssets.tabHome),
+    AppBottomBarItem(label: 'Meetings', iconAsset: AppAssets.tabMeetings),
+    AppBottomBarItem(label: 'Notes', iconAsset: AppAssets.tabNotes),
+    AppBottomBarItem(label: 'Settings', iconAsset: AppAssets.tabSettings),
+  ];
+
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('MindNote')),
-    body: const AppEmptyView(message: 'Your notes will appear here.'),
+  Widget build(BuildContext context, WidgetRef ref) => Scaffold(
+    body: SafeArea(
+      bottom: false,
+      child: AsyncValueView(
+        value: ref.watch(homeControllerProvider),
+        isEmpty: (content) => content.isEmpty,
+        emptyMessage: 'Your notes will appear here.',
+        onRetry: () => ref.invalidate(homeControllerProvider),
+        builder: (content) => HomeContentView(content: content),
+      ),
+    ),
+    bottomNavigationBar: const AppBottomBar(items: _tabs, selectedIndex: 0),
+    floatingActionButton: const AssistantFab(),
+    floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
   );
 }

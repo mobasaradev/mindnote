@@ -41,6 +41,9 @@ abstract final class AppColors {
   static const Color destructive = Color(0xFFFF6565);
   static const Color info = Color(0xFF53D5FF);
 
+  /// Text on a Semantic/Warning fill (darker amber for contrast).
+  static const Color onWarning = Color(0xFF8C6B04);
+
   // Additional
   static const Color additional1 = Color(0xFFFA7A18);
   static const Color additional2 = Color(0xFFDE8705);

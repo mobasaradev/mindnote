@@ -20,7 +20,7 @@ class AppBottomBar extends StatelessWidget {
     required this.selectedIndex,
     this.onSelected,
     super.key,
-  }) : assert(items.length == 4, 'The bar shows two items on each side');
+  });
 
   final List<AppBottomBarItem> items;
   final int selectedIndex;
@@ -29,32 +29,35 @@ class AppBottomBar extends StatelessWidget {
   final ValueChanged<int>? onSelected;
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: const BoxDecoration(
-      color: AppColors.white,
-      boxShadow: AppShadows.bottomBar,
-    ),
-    child: SafeArea(
-      top: false,
-      child: SizedBox(
-        height: 66,
-        child: Row(
-          children: [
-            for (var i = 0; i < items.length; i++) ...[
-              if (i == 2) const Expanded(child: SizedBox.shrink()),
-              Expanded(
-                child: _BottomBarTab(
-                  item: items[i],
-                  selected: i == selectedIndex,
-                  onTap: onSelected == null ? null : () => onSelected!(i),
+  Widget build(BuildContext context) {
+    assert(items.length == 4, 'The bar shows two items on each side');
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        color: AppColors.white,
+        boxShadow: AppShadows.bottomBar,
+      ),
+      child: SafeArea(
+        top: false,
+        child: SizedBox(
+          height: 66,
+          child: Row(
+            children: [
+              for (var i = 0; i < items.length; i++) ...[
+                if (i == 2) const Expanded(child: SizedBox.shrink()),
+                Expanded(
+                  child: _BottomBarTab(
+                    item: items[i],
+                    selected: i == selectedIndex,
+                    onTap: onSelected == null ? null : () => onSelected!(i),
+                  ),
                 ),
-              ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _BottomBarTab extends StatelessWidget {
@@ -95,6 +98,8 @@ class _BottomBarTab extends StatelessWidget {
                 const SizedBox(height: AppSpacing.s6),
                 Text(
                   item.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.bodySmall!.copyWith(
                     color: color,
                     fontWeight: FontWeight.w600,

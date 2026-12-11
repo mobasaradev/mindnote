@@ -48,7 +48,8 @@ class SignUpScreen extends StatelessWidget {
         label: 'Sign Up',
         leadingAsset: AppAssets.tick,
         showArrow: false,
-        onPressed: () => context.push(AppRoutes.authLoading),
+        // TODO(auth): replace with real account creation.
+        onPressed: () => context.go(AppRoutes.authLoading),
       ),
       AuthFooter(
         prompt: 'Already have an account?',
