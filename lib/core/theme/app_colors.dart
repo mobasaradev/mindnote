@@ -130,4 +130,13 @@ abstract final class AppColors {
     end: Alignment.bottomCenter,
     colors: [Color(0xFF3068EA), Color(0xFF2852B8)],
   );
+
+  // Transcript reader: sepia theme and speaker avatar.
+  static const Color sepiaHeader = Color(0xFFFBF9F2);
+  static const Color sepiaBorder = Color(0xFFDFD5BD);
+  static const Color sepiaPaper = Color(0xFFF4ECD8);
+  static const Color sepiaMuted = Color(0xFF7C7567);
+  static const Color sepiaText = Color(0xFF403A2E);
+  static const Color sepiaScrollbar = Color(0xFFD5CDB8);
+  static const Color speakerOrange = Color(0xFFEC5B13);
 }

@@ -23,6 +23,9 @@ class AppTextField extends StatefulWidget {
     this.textInputAction,
     this.inputFormatters,
     this.onChanged,
+    this.onSubmitted,
+    this.minLines,
+    this.maxLines = 1,
     super.key,
   });
 
@@ -42,6 +45,11 @@ class AppTextField extends StatefulWidget {
   final TextInputAction? textInputAction;
   final List<TextInputFormatter>? inputFormatters;
   final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmitted;
+
+  /// Set [minLines] and [maxLines] above 1 for a multi-line text area.
+  final int? minLines;
+  final int? maxLines;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -75,6 +83,9 @@ class _AppTextFieldState extends State<AppTextField> {
           child: AppFieldFrame(
             focused: _focused,
             child: Row(
+              crossAxisAlignment: (widget.maxLines ?? 2) > 1
+                  ? CrossAxisAlignment.start
+                  : CrossAxisAlignment.center,
               children: [
                 if (widget.leadingAsset != null) ...[
                   SvgPicture.asset(widget.leadingAsset!, width: 24, height: 24),
@@ -92,6 +103,9 @@ class _AppTextFieldState extends State<AppTextField> {
                     textInputAction: widget.textInputAction,
                     inputFormatters: widget.inputFormatters,
                     onChanged: widget.onChanged,
+                    onSubmitted: widget.onSubmitted,
+                    minLines: widget.minLines,
+                    maxLines: widget.obscureText ? 1 : widget.maxLines,
                     style: inputStyle,
                     cursorColor: AppColors.brand50,
                     decoration: InputDecoration(

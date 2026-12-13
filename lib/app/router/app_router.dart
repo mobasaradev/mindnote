@@ -11,6 +11,9 @@ import 'package:mindnote/features/auth/presentation/new_password_screen.dart';
 import 'package:mindnote/features/auth/presentation/sign_up_screen.dart';
 import 'package:mindnote/features/auth/presentation/verify_code_screen.dart';
 import 'package:mindnote/features/home/presentation/home_screen.dart';
+import 'package:mindnote/features/notes/presentation/note_details_screen.dart';
+import 'package:mindnote/features/notes/presentation/notes_screen.dart';
+import 'package:mindnote/features/notes/presentation/transcript_screen.dart';
 import 'package:mindnote/features/search/presentation/search_screen.dart';
 import 'package:mindnote/features/session/presentation/session_live_screen.dart';
 import 'package:mindnote/features/session/presentation/session_processing_screen.dart';
@@ -70,6 +73,20 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.home,
         builder: (context, state) => const HomeScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.notes,
+        builder: (context, state) => const NotesScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.noteDetails,
+        builder: (context, state) =>
+            NoteDetailsScreen(noteId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: AppRoutes.noteTranscript,
+        builder: (context, state) =>
+            TranscriptScreen(noteId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: AppRoutes.sessionLive,

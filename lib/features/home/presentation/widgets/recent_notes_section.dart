@@ -1,8 +1,10 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mindnote/app/router/app_routes.dart';
 import 'package:mindnote/core/theme/app_spacing.dart';
 import 'package:mindnote/core/widgets/section_heading.dart';
-import 'package:mindnote/features/home/presentation/widgets/note_card.dart';
 import 'package:mindnote/features/notes/domain/note_preview.dart';
+import 'package:mindnote/features/notes/presentation/widgets/note_card.dart';
 
 /// "Recent Notes": a heading and a horizontally scrolling row of note cards.
 class RecentNotesSection extends StatelessWidget {
@@ -28,7 +30,12 @@ class RecentNotesSection extends StatelessWidget {
           ),
           itemCount: notes.length,
           separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.s24),
-          itemBuilder: (context, index) => NoteCard(note: notes[index]),
+          itemBuilder: (context, index) => NoteCard(
+            note: notes[index],
+            width: 280,
+            onTap: () =>
+                context.push(AppRoutes.noteDetailsFor(notes[index].id)),
+          ),
         ),
       ),
     ],

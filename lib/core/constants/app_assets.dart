@@ -48,6 +48,28 @@ abstract final class AppAssets {
   static const pause = '$_icons/pause.svg';
   static const processingSparkles = '$_icons/processing_sparkles.svg';
   static const refresh = '$_icons/refresh.svg';
+  static const search = '$_icons/search.svg';
+  static const aiSparkles = '$_icons/ai_sparkles.svg';
+  static const share = '$_icons/share.svg';
+  static const moreVertical = '$_icons/more_vertical.svg';
+  static const calendar = '$_icons/calendar.svg';
+  static const play = '$_icons/play.svg';
+  static const audioWavePlayer = '$_icons/audio_wave_player.svg';
+  static const arrowRightSmall = '$_icons/arrow_right_small.svg';
+  static const dot = '$_icons/dot.svg';
+  static const pencilEdit = '$_icons/pencil_edit.svg';
+  static const pencilEditSmall = '$_icons/pencil_edit_small.svg';
+  static const addWhite = '$_icons/add_white.svg';
+  static const chevronRightBrand = '$_icons/chevron_right_brand.svg';
+  static const tagRemove = '$_icons/tag_remove.svg';
+  static const tagAdd = '$_icons/tag_add.svg';
+  static const tickWhite = '$_icons/tick_white.svg';
+  static const searchWhite = '$_icons/search_white.svg';
+  static const close = '$_icons/close.svg';
+  static const namePopoverBg = '$_icons/name_popover_bg.svg';
+  static const tickSuccess = '$_icons/tick_success.svg';
+  static const readerSettings = '$_icons/reader_settings.svg';
+  static const readerSearch = '$_icons/reader_search.svg';
 
   // Images (PNG)
   static const splashBackground = '$_images/splash_background.png';

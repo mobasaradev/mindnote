@@ -7,12 +7,12 @@ import 'package:mindnote/core/theme/app_colors.dart';
 import 'package:mindnote/core/theme/app_radius.dart';
 import 'package:mindnote/core/theme/app_spacing.dart';
 import 'package:mindnote/core/widgets/app_primary_button.dart';
+import 'package:mindnote/core/widgets/filter_toggle.dart';
 import 'package:mindnote/core/widgets/section_heading.dart';
 import 'package:mindnote/features/notes/domain/note_category.dart';
 import 'package:mindnote/features/search/domain/search_filters.dart';
 import 'package:mindnote/features/search/presentation/controllers/search_filters_controller.dart';
 import 'package:mindnote/features/search/presentation/widgets/filter_radio_row.dart';
-import 'package:mindnote/features/search/presentation/widgets/filter_toggle.dart';
 
 /// Opens the filter sheet over the current screen.
 Future<void> showSearchFilterSheet(BuildContext context) =>

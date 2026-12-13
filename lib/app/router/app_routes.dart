@@ -2,6 +2,11 @@ abstract final class AppRoutes {
   static const splash = '/splash';
   static const welcome = '/welcome';
   static const home = '/home';
+  static const notes = '/notes';
+  static const noteDetails = '/notes/:id';
+  static const noteTranscript = '/notes/:id/transcript';
+  static String noteDetailsFor(String id) => '/notes/$id';
+  static String noteTranscriptFor(String id) => '/notes/$id/transcript';
   static const search = '/search';
   static const sessionLive = '/session';
   static const sessionProcessing = '/session/processing';
